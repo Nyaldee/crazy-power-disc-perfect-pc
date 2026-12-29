@@ -1,0 +1,23 @@
+# Build output
+/target/
+/Tools/d3d9proxy/d3d9.dll
+
+# Local Cargo settings (port-kit taken from a local folder)
+/.cargo/
+
+# Original game files: copyrighted, never committed
+/cpdp_data/
+*.suk
+*.ghp
+*.exe
+*.bin
+*.cue
+
+# Python caches of the tools
+__pycache__/
+
+# Anything extracted or decompiled from the original (never published)
+/Tools/work/
+/decompiled/
+
+RELEASE_NOTES.md

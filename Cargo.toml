@@ -1,0 +1,45 @@
+[package]
+name = "crazy-power-disc-perfect-pc"
+version = "1.0.0"
+edition = "2024"
+description = "Unofficial modern port of Crazy Power Disc Perfect (PC, DONGURI, 2006)"
+license = "GPL-3.0-only"
+publish = false
+default-run = "crazy_power_disc_perfect"
+
+[[bin]]
+name = "crazy_power_disc_perfect"
+path = "src/main.rs"
+
+[[bin]]
+name = "online"
+path = "src/online.rs"
+
+[build-dependencies]
+# Les ressources de l'exécutable Windows.
+port-kit-build = { git = "https://github.com/Nyaldee/port-kit" }
+
+[dependencies]
+# Ce que les portages ont en commun : manettes, plein écran, sortie et décodage
+# du son, recherche du jeu, message d'erreur, captures.
+port-kit = { git = "https://github.com/Nyaldee/port-kit", features = ["vorbis"] }
+# Fenêtre, OpenGL (remplace Direct3D 9 de l'original).
+miniquad = "0.4"
+# Inflate : le ZIP de l'installeur, sur l'image du disque.
+miniz_oxide = "0.9"
+
+# En debug : le portage un peu optimisé (il reste débogable), ses dépendances
+# tout à fait (décodage des images et des sons).
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+
+# En release : le plus petit et le plus rapide possible.
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

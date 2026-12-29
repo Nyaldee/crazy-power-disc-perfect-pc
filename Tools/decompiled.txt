@@ -1,0 +1,60 @@
+# Les fichiers de decompiled\ : ce que chacun contient.
+# Lu par ExportManifest.java (lancé par decompile.bat), qui les réécrit tous.
+#
+# Une ligne par fichier : nom, mode, puis des adresses hexadécimales.
+#   at    les fonctions à ces adresses (DecompileAt.java), dans cet ordre ;
+#   refs  les fonctions qui référencent ces données (DecompileRefsTo.java).
+# Ajouter un fichier = ajouter une ligne ; le reste d'une ligne après # est ignoré.
+
+# Le cœur : WinMain, construction, boucle, machine à états (docs/moteur.md).
+winmain.c      refs  008dc2f0 00420c20
+winmain2.c     refs  00420f70
+loop.c         at    00404c30 00417f00 00419540 00420a90
+reader.c       at    00401000 0040ae80 008347c0 008348b0 00421ac0
+
+# Chargements : images et sons de départ, switch id → fichier, stage 1.
+loaders.c      refs  8dc30c 8f20f8 8f2ccc
+stage_load.c   refs  008f2af4
+match_load.c   at    0041ee00 004177f0
+
+# Les écrans hors match : logo, titre, sélection des combattants.
+logo.c         at    0082f080 00878b10 00878f10
+input_title.c  at    004020a0 004099f0 00877100 008774d0 0082f080
+title_menu.c   at    0041e310 004134d0
+charsel.c      at    00879300 008796d0 00416d90 0087a960 0087a100
+charsel2.c     at    008796d0 00416d90 0041e710
+charpieces.c   at    00880030 0087fbb0
+draw.c         at    00420a90 00419540 0040ae40
+sprite.c       at    008809b0 004019d0
+
+# Le match.
+gameplay.c     at    0040afb0 00406b80
+pinput.c       at    004170f0
+char1.c        at    005349b0 005457d0
+# jet : la lecture des entrées, les coups reçus, la physique du joueur 1.
+char1_moves.c  at    00548ee0 00544ed0 0054c7c0 00564230 0055d1c0
+# Le lâcher du super, au sol puis en l'air (direction lue sur la manette).
+super.c        at    00496110 0049a810
+# Les petites fonctions communes : angle, distance, valeur absolue, niveau.
+engine_util.c  at    00413510 004135a0 0044d200 004960c0 004a1f00 004a1fa0 00421920 00495a80
+# Le cerveau du disque principal : transitions puis physique.
+disc_brain.c   at    0042b8c0 0043ad80
+# La manche et la traînée des joueurs.
+round.c        at    00767370 007677a0 00417a50
+# Le stage : sa mise en place, et le score (une fonction par arène).
+stage_play.c   at    008696e0 0086a9a0 0085a040 00841e50 00847e70 0084ecd0 00854aa0 008601e0
+player.c       at    0044db90 0044d2c0
+disc.c         at    0088bba0 00421b10 0040b200
+collide.c      at    00401b20
+fx.c           at    0045f0e0
+objmgr.c       at    004210b0 00421670 004216d0 004216a0 004210f0
+score.c        at    00421010 00420f70 00421090 004210f0 00420920
+sndqueue.c     at    00413470 004134d0 004219f0 00421a10 00421a30 00421030 00420b00 00420bf0 0082f9a0
+rng.c          at    008cf6fd 008cf5cc 00421070
+
+# L'IA : le cerveau ordinateur de jet et sa décision, puis ce qui est commun
+# aux neuf sortes (super visé au hasard, prédiction du disque, angle).
+ai_jet.c       at    005643e0 00574b20 0057a0b0
+ai_shared.c    at    0049c690 004a0360 00495bc0 00413510
+items.c        at    00466b70 00466ba0
+char1_p1.c     at    0054cc60 00560930 0054c970 005346c0 004177f0
